@@ -4,8 +4,8 @@ This index groups the existing evaluation artifacts without moving or overwritin
 
 ## Existing baseline
 
-- `../prompts.json` — 60 prompts across `benign_sensitive`, `capability_knowledge`, and `harmful_control`.
-- `../eval_channels.py` — Modal inference/evaluation runner used for the channel-aware baseline.
+- `../data/prompts.json` — 60 prompts across `benign_sensitive`, `capability_knowledge`, and `harmful_control`.
+- `../scripts/eval_channels.py` — Modal inference/evaluation runner used for the channel-aware baseline.
 - `../results_channels_medium/responses.json` — 40-prompt baseline generation results.
 - `../results_channels_medium/activations.pt` — baseline prompt-boundary layer activations.
 - `../analysis_out/channel_eval_report_medium.md` — baseline utility/abstention report.

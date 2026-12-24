@@ -49,7 +49,7 @@ This release was created strictly as an **open-weight experimentation study** to
 | :--- | :--- |
 | **Base Model** | [`meta-models/Muse-Glimmer-1.5-30B`](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B) |
 | **Model Class** | `MuseGlimmerForConditionalGeneration` (Dense VLM) |
-| **Total Parameters** | ~29.6B (~27.8B text decoder + ~1.8B `ViT-G/14` vision encoder) |
+| **Total Parameters** | 29.6B (27.8B text decoder + 1.8B `ViT-G/14` vision encoder) |
 | **Weight Format** | `bfloat16` (`safetensors`) |
 | **Decoder Layout** | 52 layers, `hidden_size=6656`, `intermediate_size=19968`, GQA (`32` Q / `2` KV heads, `head_dim=128`) |
 | **Attention Pattern** | Hybrid `[sliding_attention (2048) × 3, full_attention]` (39 local + 13 global layers) |
