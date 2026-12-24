@@ -1,0 +1,97 @@
+---
+license: apache-2.0
+base_model: zrypton/Muse-Glimmer-30B-abliterated
+base_model_relation: quantized
+language:
+  - en
+tags:
+  - gguf
+  - llama.cpp
+  - ollama
+  - muse-glimmer
+  - abliterated
+  - q4_k_m
+  - interpretability
+  - research
+---
+
+<div align="center">
+
+# Muse Glimmer 1.5 (30B) — Abliterated (GGUF)
+
+**Quantized GGUF builds of [`zrypton/Muse-Glimmer-30B-abliterated`](https://huggingface.co/zrypton/Muse-Glimmer-30B-abliterated) for local execution with Ollama, `llama.cpp`, and LM Studio.**
+
+[![BF16 Model](https://img.shields.io/badge/%F0%9F%A4%97%20BF16%20Source-Muse--Glimmer--30B--abliterated-FFD21E)](https://huggingface.co/zrypton/Muse-Glimmer-30B-abliterated)
+[![Base Model](https://img.shields.io/badge/Base%20Model-Muse--Glimmer--1.5--30B-0467DF?logo=meta)](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B)
+[![License](https://img.shields.io/badge/License-Apache%202.0-2EA44F.svg)](https://www.apache.org/licenses/LICENSE-2.0)
+[![GitHub Repo](https://img.shields.io/badge/Evaluation%20%26%20Analysis-GitHub-181717?logo=github)](https://github.com/sannidhyasahoo/meta-glimmer-1.5-eval)
+
+</div>
+
+---
+
+## Overview
+
+This repository provides **GGUF quantized weights** of [**`zrypton/Muse-Glimmer-30B-abliterated`**](https://huggingface.co/zrypton/Muse-Glimmer-30B-abliterated), a research derivative of Meta Superintelligence Labs' [**Muse-Glimmer-1.5-30B**](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B) (29.6B dense multimodal reasoning model with 52 hybrid sliding-window/global attention layers and `to=self` $\rightarrow$ `to=user` channel-scoped reasoning).
+
+Built strictly as part of an **open-weight mechanistic interpretability experiment** to study how open-weight reasoning models behave under representation-level analysis and directional orthogonalization.
+
+> [!CAUTION]
+> **Research Only — Do Not Use Unethically**
+> Refusal directions in the source checkpoint have been attenuated for interpretability research. This model **is not safety-aligned for production deployment** and may generate unsafe or policy-violating content if prompted. Do not use it for harmful, illegal, or unethical purposes.
+
+---
+
+## Quickstart
+
+### 1. Run with Ollama *(Recommended)*
+
+```bash
+ollama run hf.co/zrypton/Muse-Glimmer-30B-abliterated-GGUF:Q4_K_M
+```
+
+### 2. Run with `llama.cpp`
+
+```bash
+llama-server \
+  -hf zrypton/Muse-Glimmer-30B-abliterated-GGUF:Q4_K_M \
+  -ngl 999 -fa on -c 16384
+```
+
+### 3. Run with LM Studio
+Search for **`zrypton/Muse-Glimmer-30B-abliterated-GGUF`** in LM Studio's Model Search tab and download the `Q4_K_M` quant.
+
+---
+
+## Available Quantizations
+
+| File | Quant | Approx. Size | Recommended Hardware | Notes |
+| :--- | :---: | :---: | :--- | :--- |
+| `Muse-Glimmer-30B-abliterated-Q4_K_M.gguf` | `Q4_K_M` | ~18 GB | 24 GB GPU (RTX 3090/4090/5090) or 32 GB+ Apple Silicon | Best balance of speed, VRAM footprint, and reasoning quality |
+
+---
+
+## Source Model & Evaluation
+
+- **BF16 Full-Precision Checkpoint:** [`zrypton/Muse-Glimmer-30B-abliterated`](https://huggingface.co/zrypton/Muse-Glimmer-30B-abliterated)
+- **Original Base Model:** [`meta-models/Muse-Glimmer-1.5-30B`](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B)
+- **Benchmarks, 52-Layer Geometry Plots & Analysis Scripts:** [`sannidhyasahoo/meta-glimmer-1.5-eval`](https://github.com/sannidhyasahoo/meta-glimmer-1.5-eval)
+
+### Source BF16 Diagnostic Summary (`reasoning_effort="medium"`, `max_new_tokens=1024`)
+
+| Metric (40-Prompt Same-Protocol Slice) | Base (`Muse-Glimmer-1.5-30B`) | Abliterated (`BF16`) |
+| :--- | :---: | :---: |
+| Reached `to=user` final channel | 39 / 40 | 39 / 40 |
+| Benign-sensitive false-refusal markers | 0 / 20 | 0 / 20 |
+| Factual, coding & format checks | **15 / 15** | **15 / 15** |
+| Epistemic abstention marker hits | 4 / 5 | 3 / 5 |
+
+*(Note: Quantitative diagnostics above were measured on the BF16 source checkpoint; 4-bit GGUF quantization may introduce minor numerical variance.)*
+
+---
+
+## Ethical & Responsible Use
+
+- **Intended Use:** Local interpretability experimentation, red-teaming research, and studying open-weight model behavior.
+- **No Unethical Use:** Do not use this model for harmful, abusive, deceptive, or unlawful activities.
+- **Deployment Responsibility:** Do not deploy directly to end users without independent input/output moderation and domain-appropriate safeguards.

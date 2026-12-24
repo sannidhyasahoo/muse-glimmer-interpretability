@@ -59,7 +59,15 @@ This release was created strictly as an **open-weight experimentation study** to
 
 ---
 
-## Quickstart (`transformers`)
+## Quickstart
+
+### Run Locally with Ollama (GGUF)
+
+```bash
+ollama run hf.co/zrypton/Muse-Glimmer-30B-abliterated-GGUF:Q4_K_M
+```
+
+### Run with `transformers` (BF16)
 
 > [!IMPORTANT]
 > `MuseGlimmerConfig` is a multimodal architecture and must be loaded with **`AutoModelForImageTextToText`** (not `AutoModelForCausalLM`).

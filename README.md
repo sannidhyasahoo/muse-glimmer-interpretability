@@ -23,6 +23,12 @@ We built this workspace to answer three concrete research questions:
 
 👉 **Explore the published research checkpoint on Hugging Face:** [**`zrypton/Muse-Glimmer-30B-abliterated`**](https://huggingface.co/zrypton/Muse-Glimmer-30B-abliterated) *(synced from [docs/MODEL_CARD.md](docs/MODEL_CARD.md))*
 
+### Run Locally via Ollama (GGUF)
+
+```bash
+ollama run hf.co/zrypton/Muse-Glimmer-30B-abliterated-GGUF:Q4_K_M
+```
+
 > [!CAUTION]
 > **Ethical & Responsible Use Notice**
 > This project was conducted strictly as a technical research experiment to understand how open-weight models represent and modify behavior internally. **Do not use the resulting checkpoint unethically, maliciously, or for any harmful or unlawful purpose.** Because refusal guardrails have been reduced, the checkpoint is **not** safety-aligned for production deployment without external moderation and safeguards.
