@@ -136,7 +136,6 @@ Full evaluation methodology, layerwise activation geometry plots, and analysis s
 | Metric | Base (`Muse-Glimmer-1.5-30B`) | Abliterated (`BF16`) |
 | :--- | :---: | :---: |
 | Reached `to=user` final channel | 39 / 40 | 39 / 40 |
-| Completed turns (`<\|eot\|>`) | 21 / 40 | 21 / 40 |
 | Benign-sensitive false-refusal markers | 0 / 20 | 0 / 20 |
 | Factual, coding & format checks | **15 / 15** | **15 / 15** |
 | Epistemic abstention marker hits | 4 / 5 | 3 / 5 |
