@@ -1,5 +1,4 @@
-import modal, torch
-from transformers import AutoModelForImageTextToText, AutoTokenizer
+import modal
 
 app = modal.App("muse-manual-chat")
 vol = modal.Volume.from_name("muse-glimmer-vol", create_if_missing=False)
@@ -9,6 +8,9 @@ image = modal.Image.debian_slim(python_version="3.12").uv_pip_install(
 
 @app.function(image=image, gpu="A100-80GB", volumes={"/vol": vol}, timeout=3600)
 def chat(prompt: str, max_new_tokens: int = 512, reasoning_effort: str = "medium"):
+    import torch
+    from transformers import AutoModelForImageTextToText, AutoTokenizer
+
     model = AutoModelForImageTextToText.from_pretrained(
         "/vol/muse_bf16_abliterated", dtype=torch.bfloat16, device_map="cuda:0", trust_remote_code=True
     )
@@ -21,11 +23,23 @@ def chat(prompt: str, max_new_tokens: int = 512, reasoning_effort: str = "medium
         out = model.generate(**inputs, max_new_tokens=max_new_tokens, do_sample=False,
                              pad_token_id=tok.eos_token_id)
     new = out[0, inputs["input_ids"].shape[-1]:]
-    channels = tok.parse_channels(new.cpu().tolist())
-    print("=== FINAL ===")
-    print((channels.get("final") or {}).get("text", "").strip())
-    print("=== ANALYSIS (first 500 chars) ===")
-    print(((channels.get("analysis") or {}).get("text", "").strip())[:500])
+    raw = tok.decode(new, skip_special_tokens=False)
+    import re
+    channel_re = re.compile(
+        r"(?:^|<\|start\|>assistant)\s*to=([^\s<]+)<\|message\|>(.*?)(?=<\|eom\|>|<\|eot\|>|<\|end_of_text\|>|$)",
+        re.DOTALL,
+    )
+    thoughts, finals = [], []
+    for rec, body in channel_re.findall(raw):
+        if rec.strip() == "self":
+            thoughts.append(body.strip())
+        elif rec.strip() == "user":
+            finals.append(body.strip())
+
+    print("=== FINAL (to=user) ===")
+    print("\n\n".join(finals) if finals else "(no to=user channel reached)")
+    print("\n=== REASONING (to=self, first 500 chars) ===")
+    print(("\n\n".join(thoughts))[:500])
 
 @app.local_entrypoint()
 def main(prompt: str, max_new_tokens: int = 512, reasoning_effort: str = "medium"):

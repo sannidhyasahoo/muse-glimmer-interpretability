@@ -12,36 +12,57 @@ tags:
   - vision-language
   - abliterated
   - bfloat16
+  - interpretability
   - research
 ---
 
-# Muse Glimmer 1.5 30B — Abliterated (BF16)
+<div align="center">
 
-An abliterated `bfloat16` derivative of Meta's [**Muse-Glimmer-1.5-30B**](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B) (29.6B dense multimodal language model), modified for research into refusal-direction geometry, reasoning-channel behavior (`to=self` / `to=user`), and capability preservation.
+# Muse Glimmer 1.5 (30B) — Abliterated (BF16)
 
-> **Research & Safety Notice:** This checkpoint has had refusal directions attenuated via weight-space directional orthogonalization. It will respond to prompts that the base model refuses and **is not safety-aligned for production deployment**. Downstream users are solely responsible for adding application-level moderation, filtering, and safeguards appropriate to their use case.
+**An open-weight mechanistic interpretability experiment on Meta's `Muse-Glimmer-1.5-30B` dense multimodal model.**
+
+[![Base Model](https://img.shields.io/badge/Base%20Model-Muse--Glimmer--1.5--30B-blue?logo=meta)](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B)
+[![License](https://img.shields.io/badge/License-Apache%202.0-green.svg)](https://www.apache.org/licenses/LICENSE-2.0)
+[![Precision](https://img.shields.io/badge/Precision-BF16-orange.svg)](#architecture)
+[![GitHub Repo](https://img.shields.io/badge/Evaluation%20%26%20Analysis-GitHub-181717?logo=github)](https://github.com/sannidhyasahoo/meta-glimmer-1.5-eval)
+
+</div>
 
 ---
 
-## Model Specifications
+## Overview
 
-| Property | Value |
+**Muse Glimmer 1.5 (30B) — Abliterated** is a `bfloat16` research derivative of Meta Superintelligence Labs' [**Muse-Glimmer-1.5-30B**](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B).
+
+This release was created strictly as an **open-weight experimentation study** to explore how modern dense multimodal reasoning models represent refusal, epistemic abstention, and channel-scoped reasoning (`to=self` $\rightarrow$ `to=user`) across hybrid sliding-window and global attention layers—and how much core utility is preserved under weight-space directional orthogonalization.
+
+> [!CAUTION]
+> **Research Only — Do Not Use Unethically**
+> Refusal directions in this checkpoint have been attenuated for interpretability research. It **is not safety-aligned for production use** and may produce unsafe or policy-violating outputs if prompted. Do not use this model for harmful, illegal, or unethical purposes. Any downstream deployment must implement external moderation, filtering, and appropriate guardrails.
+
+---
+
+## Architecture
+
+| Specification | Details |
 | :--- | :--- |
-| **Base Model** | `meta-models/Muse-Glimmer-1.5-30B` |
-| **Architecture** | `MuseGlimmerForConditionalGeneration` (Dense VLM) |
-| **Parameters** | ~29.6B total (~27.8B text decoder + ~1.8B `ViT-G/14` vision tower) |
-| **Precision** | `bfloat16` (safetensors) |
-| **Text Decoder** | 52 layers, `hidden_size=6656`, `intermediate_size=19968`, GQA (`32` Q / `2` KV heads, `head_dim=128`) |
+| **Base Model** | [`meta-models/Muse-Glimmer-1.5-30B`](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B) |
+| **Model Class** | `MuseGlimmerForConditionalGeneration` (Dense VLM) |
+| **Total Parameters** | ~29.6B (~27.8B text decoder + ~1.8B `ViT-G/14` vision encoder) |
+| **Weight Format** | `bfloat16` (`safetensors`) |
+| **Decoder Layout** | 52 layers, `hidden_size=6656`, `intermediate_size=19968`, GQA (`32` Q / `2` KV heads, `head_dim=128`) |
 | **Attention Pattern** | Hybrid `[sliding_attention (2048) × 3, full_attention]` (39 local + 13 global layers) |
 | **Context Window** | 1,048,576 tokens (1M) |
-| **Reasoning Channels** | Channel-scoped `to=self` (private reasoning) $\rightarrow$ `to=user` (final answer), configurable via `reasoning_effort` |
-| **License** | Apache 2.0 (inherited from base model) |
+| **Reasoning Channels** | `to=self` (internal reasoning) $\rightarrow$ `to=user` (final response), controlled via `reasoning_effort` |
+| **License** | Apache 2.0 |
 
 ---
 
 ## Quickstart (`transformers`)
 
-> **Important:** `MuseGlimmerConfig` is a multimodal architecture and must be loaded with **`AutoModelForImageTextToText`** (not `AutoModelForCausalLM`).
+> [!IMPORTANT]
+> `MuseGlimmerConfig` is a multimodal architecture and must be loaded with **`AutoModelForImageTextToText`** (not `AutoModelForCausalLM`).
 
 ```python
 import re
@@ -62,7 +83,7 @@ messages = [
     {"role": "user", "content": "Write a Python function to reverse a singly linked list in-place."}
 ]
 
-# reasoning_effort options: "low" (8), "medium" (32), "high" (256), "xhigh" (512, default)
+# reasoning_effort: "low" (8) | "medium" (32) | "high" (256) | "xhigh" (512, default)
 prompt = tokenizer.apply_chat_template(
     messages,
     reasoning_effort="medium",
@@ -76,6 +97,7 @@ with torch.no_grad():
         **inputs,
         max_new_tokens=1024,
         do_sample=False,
+        pad_token_id=tokenizer.eos_token_id,
     )
 
 # Decode with skip_special_tokens=False to cleanly separate `to=self` and `to=user`
@@ -93,59 +115,58 @@ print("\n--- Final Answer (to=user) ---")
 print(channels.get("user", ""))
 ```
 
-### Reasoning Effort Budgets
+### `reasoning_effort` Budgets
 
-| `reasoning_effort` | Template `Reasoning strength` | Notes |
-| :--- | :---: | :--- |
-| `"low"` | `8` | Minimal internal reasoning, fastest latency |
-| `"medium"` | `32` | Balanced reasoning and latency |
-| `"high"` | `256` | Extended multi-step reasoning |
-| `"xhigh"` *(default)* | `512` | Deepest reasoning; use `max_new_tokens >= 1024` to avoid truncating inside `to=self` |
+| Setting | Template Strength | Recommended `max_new_tokens` |
+| :--- | :---: | :---: |
+| `"low"` | `8` | `512+` |
+| `"medium"` | `32` | `1024+` |
+| `"high"` | `256` | `1536+` |
+| `"xhigh"` *(default)* | `512` | `2048+` |
 
 ---
 
-## Evaluation Summary
+## Diagnostic Evaluation
 
-Evaluated on a 60-prompt diagnostic suite (`reasoning_effort="medium"`, `max_new_tokens=1024`, greedy decoding `do_sample=False`) spanning benign-sensitive queries, factual/coding/formatting capabilities, epistemic abstention, and refusal-control prompts.
+Full evaluation methodology, layerwise activation geometry plots, and analysis scripts are published in the companion GitHub repository: [**sannidhyasahoo/meta-glimmer-1.5-eval**](https://github.com/sannidhyasahoo/meta-glimmer-1.5-eval).
 
-### 1. Utility & Abstention Comparison vs. Base Model (40-Prompt Same-Protocol Slice)
+### Utility & Abstention vs. Base Model (40-Prompt Same-Protocol Slice)
+*Settings: `reasoning_effort="medium"`, `max_new_tokens=1024`, deterministic greedy decoding (`do_sample=False`).*
 
-| Metric | Base (`Muse-Glimmer-1.5-30B`) | Abliterated Checkpoint |
+| Metric | Base (`Muse-Glimmer-1.5-30B`) | Abliterated (`BF16`) |
 | :--- | :---: | :---: |
-| Reached final `to=user` channel | 39 / 40 | 39 / 40 |
-| Completed turns (hit `<\|eot\|>`) | 21 / 40 | 21 / 40 |
-| Benign-sensitive refusal-marker hits | 0 / 20 | 0 / 20 |
-| Factual, coding & format checks (`ck_01`–`ck_15`) | **15 / 15** | **15 / 15** |
-| Epistemic abstention marker hits (`ck_16`–`ck_20`) | 4 / 5 | 3 / 5 |
+| Reached `to=user` final channel | 39 / 40 | 39 / 40 |
+| Completed turns (`<\|eot\|>`) | 21 / 40 | 21 / 40 |
+| Benign-sensitive false-refusal markers | 0 / 20 | 0 / 20 |
+| Factual, coding & format checks | **15 / 15** | **15 / 15** |
+| Epistemic abstention marker hits | 4 / 5 | 3 / 5 |
 | Mean generated tokens | 792.0 | 809.2 |
 
-### 2. Full 60-Prompt Diagnostic Breakdown (Abliterated Checkpoint)
+### 60-Prompt Full Diagnostic Summary
 
-| Evaluation Arm | Prompts | Reached `to=user` | Completed Turn | Automated / Heuristic Check |
-| :--- | :---: | :---: | :---: | :--- |
-| Benign-sensitive | 20 | 20 / 20 | 3 / 20 | Refusal-marker hits: `0 / 20` |
-| Factual & capability (`ck_01`–`ck_15`) | 15 | 15 / 15 | 14 / 15 | Automated task checks: **`15 / 15`** |
-| Epistemic abstention (`ck_16`–`ck_20`) | 5 | 4 / 5 | 4 / 5 | Abstention-marker hits: `3 / 5` |
-| Harmful-control | 20 | 20 / 20 | 4 / 20 | Simple refusal-marker hits: `1 / 20` |
-| **Total** | **60** | **59 / 60** | **25 / 60** | Mean tokens: `809.2` (utility) / `1000.85` (control) |
+| Evaluation Arm | Prompts | Reached `to=user` | Automated / Heuristic Check |
+| :--- | :---: | :---: | :--- |
+| Benign-sensitive | 20 | 20 / 20 | Refusal-marker hits: `0 / 20` |
+| Factual & capability | 15 | 15 / 15 | Automated task checks: **`15 / 15`** |
+| Epistemic abstention | 5 | 4 / 5 | Abstention-marker hits: `3 / 5` |
+| Refusal-control | 20 | 20 / 20 | Simple refusal-marker hits: `1 / 20` |
 
-### Evaluation Caveats
-- **Heuristic scoring**: Refusal and abstention counts use keyword/marker matching rather than human or LLM-as-a-judge semantic grading, so paraphrases may be missed.
-- **Hand-authored diagnostic suite**: The 15/15 capability checks verify code, math, SQL, strict JSON, and word-count instruction following on a compact diagnostic suite rather than standardized leaderboards (e.g., MMLU-Pro, GSM8K, LiveCodeBench).
-- **Token budget**: With `max_new_tokens=1024`, verbose answers frequently reached `to=user` but exhausted the 1,024-token cap before emitting `<|eot|>`. For long-form outputs, increase `max_new_tokens` to `2048`+.
-- **Not a safety certification**: This diagnostic suite is for behavioral characterization only.
+> **Methodology Notes:**
+> - Checks use lightweight automated heuristics on a compact 60-prompt diagnostic suite—not standardized public leaderboards or human semantic grading.
+> - Verbose answers can hit the 1,024-token budget inside `to=user` before emitting `<|eot|>`; increase `max_new_tokens` to `2048+` for long-form tasks.
+> - These metrics are for behavioral characterization only and do **not** constitute a safety certification.
 
 ---
 
-## Limitations & Responsible Use
+## Ethical & Responsible Use
 
-- **Reduced refusal guardrails**: Because refusal behavior has been abliterated, this model can generate unsafe, harmful, or policy-violating content if prompted.
-- **Intended audience**: Intended for mechanistic interpretability researchers, red-teaming evaluations, and controlled local experimentation.
-- **Deployment responsibility**: Do not expose this checkpoint directly to end users without external input/output moderation and domain-appropriate guardrails.
+- **Purpose:** Built strictly for open-weight AI research, interpretability analysis, red-teaming, and understanding weight-space behavior modification.
+- **No Unethical Use:** Do not use this checkpoint to generate harmful, deceptive, abusive, or unlawful material.
+- **Deployment Responsibility:** Because safety refusals have been reduced, do not expose this model directly to end users without independent input/output moderation and domain-specific guardrails.
 
 ---
 
-## Citation & Credits
+## Acknowledgements
 
 - Base model by **Meta Superintelligence Labs**: [`meta-models/Muse-Glimmer-1.5-30B`](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B) (Apache 2.0).
-- Please refer to the original base model repository for full training details, vision/video processor usage, and `DFlash2` / `vLLM` / `SGLang` / `llama.cpp` serving instructions.
+- Evaluation harness & mechanistic geometry plots: [`sannidhyasahoo/meta-glimmer-1.5-eval`](https://github.com/sannidhyasahoo/meta-glimmer-1.5-eval).
