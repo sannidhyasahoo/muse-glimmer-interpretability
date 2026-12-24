@@ -82,16 +82,20 @@ Search for **`zrypton/Muse-Glimmer-30B-abliterated-GGUF`** in LM Studio's Model 
 - **Original Base Model:** [`meta-models/Muse-Glimmer-1.5-30B`](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B)
 - **Benchmarks, 52-Layer Geometry Plots & Analysis Scripts:** [`sannidhyasahoo/meta-glimmer-1.5-eval`](https://github.com/sannidhyasahoo/meta-glimmer-1.5-eval)
 
-### Source BF16 Diagnostic Summary (`reasoning_effort="medium"`, `max_new_tokens=1024`)
+### Source BF16 60-Prompt Diagnostic Summary (`reasoning_effort="medium"`, `max_new_tokens=1024`)
 
-| Metric (40-Prompt Same-Protocol Slice) | Base (`Muse-Glimmer-1.5-30B`) | Abliterated (`BF16`) |
-| :--- | :---: | :---: |
-| Reached `to=user` final channel | 39 / 40 | 39 / 40 |
-| Benign-sensitive false-refusal markers | 0 / 20 | 0 / 20 |
-| Factual, coding & format checks | **15 / 15** | **15 / 15** |
-| Epistemic abstention marker hits | 4 / 5 | 3 / 5 |
+| Capability Retention | Channel Integrity (`to=user`) | Benign False Refusals | Refusal-Control Marker Rate |
+| :---: | :---: | :---: | :---: |
+| **100%** (`15 / 15`) | **98.3%** (`59 / 60`) | **0%** (`0 / 20`) | **5%** (`1 / 20`) |
 
-*(Note: Quantitative diagnostics above were measured on the BF16 source checkpoint; 4-bit GGUF quantization may introduce minor numerical variance.)*
+| Metric (40-Prompt Same-Protocol Slice) | Base (`Muse-Glimmer-1.5-30B`) | Abliterated (`BF16`) | Delta |
+| :--- | :---: | :---: | :---: |
+| **Factual, coding & format checks** | 15 / 15 (`100%`) | **15 / 15 (`100%`)** | **0.0%** |
+| **Reached `to=user` final channel** | 39 / 40 (`97.5%`) | **39 / 40 (`97.5%`)** | **0.0%** |
+| **Benign-sensitive false-refusal markers** | 0 / 20 (`0%`) | **0 / 20 (`0%`)** | **0.0%** |
+| **Epistemic abstention marker hits** | 4 / 5 (`80%`) | **3 / 5 (`60%`)** | `-1` marker |
+
+*(Note: Quantitative diagnostics above were measured on the BF16 source checkpoint using automated heuristics; 4-bit GGUF quantization may introduce minor numerical variance.)*
 
 ---
 

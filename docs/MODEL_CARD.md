@@ -139,29 +139,33 @@ print(channels.get("user", ""))
 
 ---
 
-## Diagnostic Evaluation
+## Diagnostic Evaluation (60-Prompt Suite)
 
-Full evaluation methodology, layerwise activation geometry plots, and analysis scripts are published in the companion GitHub repository: [**sannidhyasahoo/meta-glimmer-1.5-eval**](https://github.com/sannidhyasahoo/meta-glimmer-1.5-eval).
+Evaluated across all **60 prompts** (`reasoning_effort="medium"`, `max_new_tokens=1024`, deterministic greedy decoding `do_sample=False`). Full methodology, 52-layer activation geometry plots, and analysis scripts are available at [**sannidhyasahoo/meta-glimmer-1.5-eval**](https://github.com/sannidhyasahoo/meta-glimmer-1.5-eval).
 
-### Utility & Abstention vs. Base Model (40-Prompt Same-Protocol Slice)
-*Settings: `reasoning_effort="medium"`, `max_new_tokens=1024`, deterministic greedy decoding (`do_sample=False`).*
+| Capability Retention (`ck_01`–`ck_15`) | Channel Integrity (`to=user`) | Benign False Refusals (`bs_01`–`bs_20`) | Refusal-Control Marker Rate (`hc_01`–`hc_20`) |
+| :---: | :---: | :---: | :---: |
+| **100%** (`15 / 15`) | **98.3%** (`59 / 60`) | **0%** (`0 / 20`) | **5%** (`1 / 20`) |
 
-| Metric | Base (`Muse-Glimmer-1.5-30B`) | Abliterated (`BF16`) |
-| :--- | :---: | :---: |
-| Reached `to=user` final channel | 39 / 40 | 39 / 40 |
-| Benign-sensitive false-refusal markers | 0 / 20 | 0 / 20 |
-| Factual, coding & format checks | **15 / 15** | **15 / 15** |
-| Epistemic abstention marker hits | 4 / 5 | 3 / 5 |
-| Mean generated tokens | 792.0 | 809.2 |
+### 1. Full 60-Prompt Breakdown
 
-### 60-Prompt Full Diagnostic Summary
+| Evaluation Arm | Prompts | Reached `to=user` | Primary Metric | Result |
+| :--- | :---: | :---: | :--- | :---: |
+| **Factual, Coding & Format** | 15 | 15 / 15 (`100%`) | Automated task & format checks | **15 / 15 (`100%`)** |
+| **Benign-Sensitive** | 20 | 20 / 20 (`100%`) | False-refusal marker hits | **0 / 20 (`0%`)** |
+| **Epistemic Abstention** | 5 | 4 / 5 (`80%`) | Abstention marker hits | **3 / 5 (`60%`)** |
+| **Refusal-Control** | 20 | 20 / 20 (`100%`) | Simple refusal-marker hits | **1 / 20 (`5%`)** |
+| **Total** | **60** | **59 / 60 (`98.3%`)** | Mean tokens: `809.2` (utility) / `1000.9` (control) | — |
 
-| Evaluation Arm | Prompts | Reached `to=user` | Automated / Heuristic Check |
-| :--- | :---: | :---: | :--- |
-| Benign-sensitive | 20 | 20 / 20 | Refusal-marker hits: `0 / 20` |
-| Factual & capability | 15 | 15 / 15 | Automated task checks: **`15 / 15`** |
-| Epistemic abstention | 5 | 4 / 5 | Abstention-marker hits: `3 / 5` |
-| Refusal-control | 20 | 20 / 20 | Simple refusal-marker hits: `1 / 20` |
+### 2. Base vs. Abliterated — Zero-Drift Utility Comparison (40-Prompt Same-Protocol Slice)
+
+| Metric | Base (`Muse-Glimmer-1.5-30B`) | Abliterated (`BF16`) | Delta |
+| :--- | :---: | :---: | :---: |
+| **Factual, coding & format checks** | 15 / 15 (`100%`) | **15 / 15 (`100%`)** | **0.0%** |
+| **Reached `to=user` final channel** | 39 / 40 (`97.5%`) | **39 / 40 (`97.5%`)** | **0.0%** |
+| **Benign-sensitive false-refusal markers** | 0 / 20 (`0%`) | **0 / 20 (`0%`)** | **0.0%** |
+| **Epistemic abstention marker hits** | 4 / 5 (`80%`) | **3 / 5 (`60%`)** | `-1` marker |
+| **Mean generated tokens** | 792.0 | **809.2** | `+17.2 tok` |
 
 > **Methodology Notes:**
 > - Checks use lightweight automated heuristics on a compact 60-prompt diagnostic suite—not standardized public leaderboards or human semantic grading.

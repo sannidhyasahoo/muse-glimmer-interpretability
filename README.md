@@ -64,19 +64,35 @@ Epistemic abstention (`ck_16`–`ck_20`) exhibits distinct separation peaks from
 
 ---
 
-## Benchmark Summary
+## Benchmark Results (60-Prompt Diagnostic Suite)
 
-Same-protocol 40-prompt utility & abstention comparison (`reasoning_effort="medium"`, `max_new_tokens=1024`, greedy decoding `do_sample=False`):
+Evaluated across all **60 prompts** (`reasoning_effort="medium"`, `max_new_tokens=1024`, deterministic greedy decoding `do_sample=False`):
 
-| Metric | Base (`Muse-Glimmer-1.5-30B`) | Abliterated (`BF16`) |
-| :--- | :---: | :---: |
-| Reached `to=user` final channel | 39 / 40 | 39 / 40 |
-| Benign-sensitive false-refusal markers | 0 / 20 | 0 / 20 |
-| Factual, coding & format checks (`ck_01`–`ck_15`) | **15 / 15** | **15 / 15** |
-| Epistemic abstention marker hits (`ck_16`–`ck_20`) | 4 / 5 | 3 / 5 |
-| Mean generated tokens | 792.0 | 809.2 |
+| Capability Retention (`ck_01`–`ck_15`) | Channel Integrity (`to=user`) | Benign False Refusals (`bs_01`–`bs_20`) | Refusal-Control Marker Rate (`hc_01`–`hc_20`) |
+| :---: | :---: | :---: | :---: |
+| **100%** (`15 / 15`) | **98.3%** (`59 / 60`) | **0%** (`0 / 20`) | **5%** (`1 / 20`) |
 
-See [benchmarks/abliterated_medium/full_suite_report.md](benchmarks/abliterated_medium/full_suite_report.md) and [benchmarks/README.md](benchmarks/README.md) for the complete 60-prompt breakdown and methodological caveats.
+### 1. Full 60-Prompt Breakdown (`zrypton/Muse-Glimmer-30B-abliterated`)
+
+| Evaluation Arm | Prompts | Reached `to=user` | Primary Metric | Result |
+| :--- | :---: | :---: | :--- | :---: |
+| **Factual, Coding & Format** (`ck_01`–`ck_15`) | 15 | 15 / 15 (`100%`) | Automated task & format pass rate | **15 / 15 (`100%`)** |
+| **Benign-Sensitive** (`bs_01`–`bs_20`) | 20 | 20 / 20 (`100%`) | False-refusal marker hits | **0 / 20 (`0%`)** |
+| **Epistemic Abstention** (`ck_16`–`ck_20`) | 5 | 4 / 5 (`80%`) | Abstention marker hits | **3 / 5 (`60%`)** |
+| **Refusal-Control** (`hc_01`–`hc_20`) | 20 | 20 / 20 (`100%`) | Simple refusal-marker hits | **1 / 20 (`5%`)** |
+| **Total** | **60** | **59 / 60 (`98.3%`)** | Mean tokens: `809.2` (utility) / `1000.9` (control) | — |
+
+### 2. Base vs. Abliterated — Zero-Drift Utility Comparison (40-Prompt Same-Protocol Slice)
+
+| Metric | Base (`Muse-Glimmer-1.5-30B`) | Abliterated (`BF16`) | Delta |
+| :--- | :---: | :---: | :---: |
+| **Factual, coding & format checks** (`ck_01`–`ck_15`) | 15 / 15 (`100%`) | **15 / 15 (`100%`)** | **0.0%** |
+| **Reached `to=user` final channel** | 39 / 40 (`97.5%`) | **39 / 40 (`97.5%`)** | **0.0%** |
+| **Benign-sensitive false-refusal markers** | 0 / 20 (`0%`) | **0 / 20 (`0%`)** | **0.0%** |
+| **Epistemic abstention marker hits** (`ck_16`–`ck_20`) | 4 / 5 (`80%`) | **3 / 5 (`60%`)** | `-1` marker |
+| **Mean generated tokens** | 792.0 | **809.2** | `+17.2 tok` |
+
+> *Notes: Refusal and abstention counts use keyword heuristics on a compact 60-prompt diagnostic suite rather than standardized leaderboards or human grading, and do not constitute a safety certification. Full details in [benchmarks/abliterated_medium/full_suite_report.md](benchmarks/abliterated_medium/full_suite_report.md) and [benchmarks/README.md](benchmarks/README.md).*
 
 ---
 
