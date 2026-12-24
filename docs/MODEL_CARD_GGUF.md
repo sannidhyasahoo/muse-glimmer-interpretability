@@ -25,7 +25,7 @@ tags:
 [![BF16 Model](https://img.shields.io/badge/%F0%9F%A4%97%20BF16%20Source-Muse--Glimmer--30B--abliterated-FFD21E)](https://huggingface.co/zrypton/Muse-Glimmer-30B-abliterated)
 [![Base Model](https://img.shields.io/badge/Base%20Model-Muse--Glimmer--1.5--30B-0467DF?logo=meta)](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B)
 [![License](https://img.shields.io/badge/License-Apache%202.0-2EA44F.svg)](https://www.apache.org/licenses/LICENSE-2.0)
-[![GitHub Repo](https://img.shields.io/badge/Evaluation%20%26%20Analysis-GitHub-181717?logo=github)](https://github.com/sannidhyasahoo/meta-glimmer-1.5-eval)
+[![GitHub Repo](https://img.shields.io/badge/Evaluation%20%26%20Analysis-GitHub-181717?logo=github)](https://github.com/sannidhyasahoo/muse-glimmer-interpretability)
 
 </div>
 
@@ -80,7 +80,7 @@ Search for **`zrypton/Muse-Glimmer-30B-abliterated-GGUF`** in LM Studio's Model 
 
 - **BF16 Full-Precision Checkpoint:** [`zrypton/Muse-Glimmer-30B-abliterated`](https://huggingface.co/zrypton/Muse-Glimmer-30B-abliterated)
 - **Original Base Model:** [`meta-models/Muse-Glimmer-1.5-30B`](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B)
-- **Benchmarks, 52-Layer Geometry Plots & Analysis Scripts:** [`sannidhyasahoo/meta-glimmer-1.5-eval`](https://github.com/sannidhyasahoo/meta-glimmer-1.5-eval)
+- **Benchmarks, 52-Layer Geometry Plots & Analysis Scripts:** [`sannidhyasahoo/muse-glimmer-interpretability`](https://github.com/sannidhyasahoo/muse-glimmer-interpretability)
 
 ### Source BF16 60-Prompt Diagnostic Summary (`reasoning_effort="medium"`, `max_new_tokens=1024`)
 

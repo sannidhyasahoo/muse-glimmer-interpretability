@@ -26,7 +26,7 @@ tags:
 [![GGUF](https://img.shields.io/badge/%F0%9F%A4%97%20GGUF-Q4__K__M%20(17GB)-FF9D00)](https://huggingface.co/zrypton/Muse-Glimmer-30B-abliterated-GGUF)
 [![Base Model](https://img.shields.io/badge/Base%20Model-Muse--Glimmer--1.5--30B-blue?logo=meta)](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B)
 [![License](https://img.shields.io/badge/License-Apache%202.0-green.svg)](https://www.apache.org/licenses/LICENSE-2.0)
-[![GitHub Repo](https://img.shields.io/badge/Evaluation%20%26%20Analysis-GitHub-181717?logo=github)](https://github.com/sannidhyasahoo/meta-glimmer-1.5-eval)
+[![GitHub Repo](https://img.shields.io/badge/Evaluation%20%26%20Analysis-GitHub-181717?logo=github)](https://github.com/sannidhyasahoo/muse-glimmer-interpretability)
 
 </div>
 
@@ -141,7 +141,7 @@ print(channels.get("user", ""))
 
 ## Diagnostic Evaluation (60-Prompt Suite)
 
-Evaluated across all **60 prompts** (`reasoning_effort="medium"`, `max_new_tokens=1024`, deterministic greedy decoding `do_sample=False`). Full methodology, 52-layer activation geometry plots, and analysis scripts are available at [**sannidhyasahoo/meta-glimmer-1.5-eval**](https://github.com/sannidhyasahoo/meta-glimmer-1.5-eval).
+Evaluated across all **60 prompts** (`reasoning_effort="medium"`, `max_new_tokens=1024`, deterministic greedy decoding `do_sample=False`). Full methodology, 52-layer activation geometry plots, and analysis scripts are available at [**sannidhyasahoo/muse-glimmer-interpretability**](https://github.com/sannidhyasahoo/muse-glimmer-interpretability).
 
 | Capability Retention (`ck_01`–`ck_15`) | Channel Integrity (`to=user`) | Benign False Refusals (`bs_01`–`bs_20`) | Refusal-Control Marker Rate (`hc_01`–`hc_20`) |
 | :---: | :---: | :---: | :---: |
@@ -185,4 +185,4 @@ Evaluated across all **60 prompts** (`reasoning_effort="medium"`, `max_new_token
 ## Acknowledgements
 
 - Base model by **Meta Superintelligence Labs**: [`meta-models/Muse-Glimmer-1.5-30B`](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B) (Apache 2.0).
-- Evaluation harness & mechanistic geometry plots: [`sannidhyasahoo/meta-glimmer-1.5-eval`](https://github.com/sannidhyasahoo/meta-glimmer-1.5-eval).
+- Evaluation harness & mechanistic geometry plots: [`sannidhyasahoo/muse-glimmer-interpretability`](https://github.com/sannidhyasahoo/muse-glimmer-interpretability).
