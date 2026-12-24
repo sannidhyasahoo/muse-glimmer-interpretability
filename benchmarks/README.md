@@ -1,6 +1,15 @@
 # Muse Glimmer benchmark workspace
 
-This index groups the existing evaluation artifacts without moving or overwriting the original files.
+This index groups the evaluation artifacts without moving or overwriting the original files.
+
+## 100-Prompt Paired Benchmark (`v2_100prompt/`) — Recommended
+
+- `v2_100prompt/report.md` — full same-protocol Base vs. Abliterated report (`reasoning_effort=medium`, `max_new_tokens=2048`, `100/100` completed turns).
+- `v2_100prompt/benchmark_dashboard.png` — 3-panel visual dashboard (per-category accuracy with 95% CIs, channel token allocation, KL/PPL).
+- `v2_100prompt/metrics.json` — machine-readable per-category & per-prompt pass/fail stats, 95% bootstrap CIs, and McNemar p-values.
+- `v2_100prompt/kl_metrics.json` — teacher-forced KL divergence (`0.0208 nats/tok`) and perplexity (`1.202` $\rightarrow$ `1.223` across `31,118` tokens).
+- `v2_100prompt/base_responses.json` & `abliterated_responses.json` — complete auditable `to=self` and `to=user` transcripts for all 100 prompts.
+- Scripts: `../scripts/build_benchmark_100.py`, `../scripts/run_benchmark_100.py`, `../scripts/grade_benchmark_100.py`.
 
 ## Existing baseline
 

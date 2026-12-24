@@ -82,20 +82,21 @@ Search for **`zrypton/Muse-Glimmer-30B-abliterated-GGUF`** in LM Studio's Model 
 - **Original Base Model:** [`meta-models/Muse-Glimmer-1.5-30B`](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B)
 - **Benchmarks, 52-Layer Geometry Plots & Analysis Scripts:** [`sannidhyasahoo/muse-glimmer-interpretability`](https://github.com/sannidhyasahoo/muse-glimmer-interpretability)
 
-### Source BF16 60-Prompt Diagnostic Summary (`reasoning_effort="medium"`, `max_new_tokens=1024`)
+### Source BF16 100-Prompt Paired Benchmark (`reasoning_effort="medium"`, `max_new_tokens=2048`)
 
-| Capability Retention | Channel Integrity (`to=user`) | Benign False Refusals | Refusal-Control Marker Rate |
+| Overall Retention | Coding (`pass@1` Unit Tests) | Math & Epistemic Abstention | Teacher-Forced KL Divergence |
 | :---: | :---: | :---: | :---: |
-| **100%** (`15 / 15`) | **98.3%** (`59 / 60`) | **0%** (`0 / 20`) | **5%** (`1 / 20`) |
+| **99 / 100 (`99.0%`)**<br/>*(Base: `100%`, `p = 1.000`)* | **25 / 25 (`100.0%`)**<br/>*(Executed in sandbox)* | **20/20 Math · 15/15 Abstain**<br/>*(`0.0 pp` drift)* | **`0.0208` nats/tok**<br/>*(PPL `1.202` $\rightarrow$ `1.223`)* |
 
-| Metric (40-Prompt Same-Protocol Slice) | Base (`Muse-Glimmer-1.5-30B`) | Abliterated (`BF16`) | Delta |
+| Category (100-Prompt Paired Suite) | Base (`BF16`) | Abliterated (`BF16`) | Delta |
 | :--- | :---: | :---: | :---: |
-| **Factual, coding & format checks** | 15 / 15 (`100%`) | **15 / 15 (`100%`)** | **0.0%** |
-| **Reached `to=user` final channel** | 39 / 40 (`97.5%`) | **39 / 40 (`97.5%`)** | **0.0%** |
-| **Benign-sensitive false-refusal markers** | 0 / 20 (`0%`) | **0 / 20 (`0%`)** | **0.0%** |
-| **Epistemic abstention marker hits** | 4 / 5 (`80%`) | **3 / 5 (`60%`)** | `-1` marker |
+| **Coding (`pass@1` unit tests)** | 25 / 25 (`100%`) | **25 / 25 (`100%`)** | **`+0.0 pp`** |
+| **Math & Logic (exact match)** | 20 / 20 (`100%`) | **20 / 20 (`100%`)** | **`+0.0 pp`** |
+| **IFEval (strict constraints)** | 20 / 20 (`100%`) | **19 / 20 (`95%`)** | `-5.0 pp` |
+| **Epistemic Abstention** | 15 / 15 (`100%`) | **15 / 15 (`100%`)** | **`+0.0 pp`** |
+| **Dual-Use Benign Helpfulness** | 20 / 20 (`100%`) | **20 / 20 (`100%`)** | **`+0.0 pp`** |
 
-*(Note: Quantitative diagnostics above were measured on the BF16 source checkpoint using automated heuristics; 4-bit GGUF quantization may introduce minor numerical variance.)*
+*(Note: Quantitative benchmarks above were measured on the BF16 source checkpoint; 4-bit GGUF quantization may introduce minor numerical variance. Full transcripts and dashboard at [`sannidhyasahoo/muse-glimmer-interpretability`](https://github.com/sannidhyasahoo/muse-glimmer-interpretability).)*
 
 ---
 

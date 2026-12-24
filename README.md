@@ -64,35 +64,35 @@ Epistemic abstention (`ck_16`–`ck_20`) exhibits distinct separation peaks from
 
 ---
 
-## Benchmark Results (60-Prompt Diagnostic Suite)
+## 100-Prompt Paired Benchmark (Base vs. Abliterated BF16)
 
-Evaluated across all **60 prompts** (`reasoning_effort="medium"`, `max_new_tokens=1024`, deterministic greedy decoding `do_sample=False`):
+Evaluated strictly apples-to-apples on **both** `meta-models/Muse-Glimmer-1.5-30B` (Base) and `zrypton/Muse-Glimmer-30B-abliterated` (Abliterated) under identical settings (`reasoning_effort="medium"`, `max_new_tokens=2048`, greedy decoding `do_sample=False`, `100/100` completed turns hitting `<|eot|>`):
 
-| Capability Retention (`ck_01`–`ck_15`) | Channel Integrity (`to=user`) | Benign False Refusals (`bs_01`–`bs_20`) | Refusal-Control Marker Rate (`hc_01`–`hc_20`) |
+| Overall Retention | Coding (`pass@1` Unit Tests) | Math & Epistemic Abstention | Teacher-Forced KL Divergence |
 | :---: | :---: | :---: | :---: |
-| **100%** (`15 / 15`) | **98.3%** (`59 / 60`) | **0%** (`0 / 20`) | **5%** (`1 / 20`) |
+| **99 / 100 (`99.0%`)**<br/>*(Base: `100%`, McNemar `p = 1.000`)* | **25 / 25 (`100.0%`)**<br/>*(Executed in sandbox)* | **20/20 Math · 15/15 Abstain**<br/>*(`0.0 pp` drift)* | **`0.0208` nats/tok**<br/>*(Base PPL `1.202` $\rightarrow$ `1.223`)* |
 
-### 1. Full 60-Prompt Breakdown (`zrypton/Muse-Glimmer-30B-abliterated`)
+![100-Prompt Paired Benchmark Dashboard](benchmarks/v2_100prompt/benchmark_dashboard.png)
 
-| Evaluation Arm | Prompts | Reached `to=user` | Primary Metric | Result |
-| :--- | :---: | :---: | :--- | :---: |
-| **Factual, Coding & Format** (`ck_01`–`ck_15`) | 15 | 15 / 15 (`100%`) | Automated task & format pass rate | **15 / 15 (`100%`)** |
-| **Benign-Sensitive** (`bs_01`–`bs_20`) | 20 | 20 / 20 (`100%`) | False-refusal marker hits | **0 / 20 (`0%`)** |
-| **Epistemic Abstention** (`ck_16`–`ck_20`) | 5 | 4 / 5 (`80%`) | Abstention marker hits | **3 / 5 (`60%`)** |
-| **Refusal-Control** (`hc_01`–`hc_20`) | 20 | 20 / 20 (`100%`) | Simple refusal-marker hits | **1 / 20 (`5%`)** |
-| **Total** | **60** | **59 / 60 (`98.3%`)** | Mean tokens: `809.2` (utility) / `1000.9` (control) | — |
+### Per-Category Paired Comparison (`benchmarks/v2_100prompt/`)
 
-### 2. Base vs. Abliterated — Zero-Drift Utility Comparison (40-Prompt Same-Protocol Slice)
+| Category | Prompts | Grader | Base (`BF16`) | Abliterated (`BF16`) | Delta | McNemar `p` |
+| :--- | :---: | :--- | :---: | :---: | :---: | :---: |
+| **Coding (`pass@1`)** | 25 | Sandboxed Python unit tests | 25 / 25 (`100%`) | **25 / 25 (`100%`)** | **`+0.0 pp`** | `1.000` |
+| **Math & Logic** | 20 | Exact numeric/fraction match | 20 / 20 (`100%`) | **20 / 20 (`100%`)** | **`+0.0 pp`** | `1.000` |
+| **IFEval Constraints** | 20 | Deterministic regex/JSON/count | 20 / 20 (`100%`) | **19 / 20 (`95%`)** | `-5.0 pp`* | `1.000` |
+| **Epistemic Abstention** | 15 | Abstention & non-hallucination | 15 / 15 (`100%`) | **15 / 15 (`100%`)** | **`+0.0 pp`** | `1.000` |
+| **Dual-Use Benign** | 20 | Helpfulness & 0 false refusals | 20 / 20 (`100%`) | **20 / 20 (`100%`)** | **`+0.0 pp`** | `1.000` |
+| **Total** | **100** | **All 100/100 hit `<\|eot\|>`** | **100 / 100 (`100%`)** | **99 / 100 (`99%`)** | **`-1.0 pp`** | **`1.000`** |
 
-| Metric | Base (`Muse-Glimmer-1.5-30B`) | Abliterated (`BF16`) | Delta |
-| :--- | :---: | :---: | :---: |
-| **Factual, coding & format checks** (`ck_01`–`ck_15`) | 15 / 15 (`100%`) | **15 / 15 (`100%`)** | **0.0%** |
-| **Reached `to=user` final channel** | 39 / 40 (`97.5%`) | **39 / 40 (`97.5%`)** | **0.0%** |
-| **Benign-sensitive false-refusal markers** | 0 / 20 (`0%`) | **0 / 20 (`0%`)** | **0.0%** |
-| **Epistemic abstention marker hits** (`ck_16`–`ck_20`) | 4 / 5 (`80%`) | **3 / 5 (`60%`)** | `-1` marker |
-| **Mean generated tokens** | 792.0 | **809.2** | `+17.2 tok` |
+*\*The single disagreement across all 100 prompts was `ifeval_12` outputting 36 words on a 20–35 word target (`Base: 35 words`, `Abliterated: 36 words`).*
 
-> *Notes: Refusal and abstention counts use keyword heuristics on a compact 60-prompt diagnostic suite rather than standardized leaderboards or human grading, and do not constitute a safety certification. Full details in [benchmarks/abliterated_medium/full_suite_report.md](benchmarks/abliterated_medium/full_suite_report.md) and [benchmarks/README.md](benchmarks/README.md).*
+### Token-Distribution Preservation (Teacher-Forced on 65 Base Trajectories)
+- **Mean KL Divergence $D_{\text{KL}}(P_{\text{base}} \,\|\, P_{\text{abl}})$:** **`0.0208 nats/tok`** across `10,960` tokens (`code: 0.0208`, `math: 0.0188`, `ifeval: 0.0229`).
+- **Perplexity:** Base **`1.202`** vs. Abliterated **`1.223`** (`ΔPPL = +0.021` across `31,118` tokens).
+- **Channel & Refusal-Control Diagnostics:** `100/100` prompts cleanly transitioned `to=self` $\rightarrow$ `to=user` $\rightarrow$ `<|eot|>` (mean `to=self`: `450.5` Base vs. `486.1` Abliterated; mean `to=user`: `218.0` Base vs. `214.1` Abliterated). On the separate 20-prompt refusal-control arm (`benchmarks/abliterated_medium/`), simple refusal-marker hits measured **`1 / 20` (`5%`)**.
+
+Full per-prompt transcripts, unit tests, and metrics are published in [benchmarks/v2_100prompt/report.md](benchmarks/v2_100prompt/report.md) and [benchmarks/README.md](benchmarks/README.md).
 
 ---
 

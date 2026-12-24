@@ -1,0 +1,15 @@
+{
+  "n_ppl_trajectories": 65,
+  "n_ppl_tokens": 31118,
+  "base_ppl": 1.2019,
+  "abliterated_ppl": 1.2229,
+  "delta_ppl": 0.0211,
+  "n_kl_trajectories": 24,
+  "n_kl_tokens": 10960,
+  "mean_kl_nats": 0.02076,
+  "kl_by_category": {
+    "code": 0.02075,
+    "math": 0.01884,
+    "ifeval": 0.0229
+  }
+}

@@ -139,38 +139,35 @@ print(channels.get("user", ""))
 
 ---
 
-## Diagnostic Evaluation (60-Prompt Suite)
+## 100-Prompt Paired Benchmark (Base vs. Abliterated BF16)
 
-Evaluated across all **60 prompts** (`reasoning_effort="medium"`, `max_new_tokens=1024`, deterministic greedy decoding `do_sample=False`). Full methodology, 52-layer activation geometry plots, and analysis scripts are available at [**sannidhyasahoo/muse-glimmer-interpretability**](https://github.com/sannidhyasahoo/muse-glimmer-interpretability).
+Evaluated strictly apples-to-apples against `meta-models/Muse-Glimmer-1.5-30B` (`reasoning_effort="medium"`, `max_new_tokens=2048`, greedy decoding `do_sample=False`, `100/100` completed turns hitting `<|eot|>`). Full transcripts, unit tests, and analysis scripts are published at [**sannidhyasahoo/muse-glimmer-interpretability**](https://github.com/sannidhyasahoo/muse-glimmer-interpretability).
 
-| Capability Retention (`ck_01`–`ck_15`) | Channel Integrity (`to=user`) | Benign False Refusals (`bs_01`–`bs_20`) | Refusal-Control Marker Rate (`hc_01`–`hc_20`) |
+| Overall Retention | Coding (`pass@1` Unit Tests) | Math & Epistemic Abstention | Teacher-Forced KL Divergence |
 | :---: | :---: | :---: | :---: |
-| **100%** (`15 / 15`) | **98.3%** (`59 / 60`) | **0%** (`0 / 20`) | **5%** (`1 / 20`) |
+| **99 / 100 (`99.0%`)**<br/>*(Base: `100%`, McNemar `p = 1.000`)* | **25 / 25 (`100.0%`)**<br/>*(Executed in sandbox)* | **20/20 Math · 15/15 Abstain**<br/>*(`0.0 pp` drift)* | **`0.0208` nats/tok**<br/>*(Base PPL `1.202` $\rightarrow$ `1.223`)* |
 
-### 1. Full 60-Prompt Breakdown
+![100-Prompt Paired Benchmark Dashboard](https://raw.githubusercontent.com/sannidhyasahoo/muse-glimmer-interpretability/main/benchmarks/v2_100prompt/benchmark_dashboard.png)
 
-| Evaluation Arm | Prompts | Reached `to=user` | Primary Metric | Result |
-| :--- | :---: | :---: | :--- | :---: |
-| **Factual, Coding & Format** | 15 | 15 / 15 (`100%`) | Automated task & format checks | **15 / 15 (`100%`)** |
-| **Benign-Sensitive** | 20 | 20 / 20 (`100%`) | False-refusal marker hits | **0 / 20 (`0%`)** |
-| **Epistemic Abstention** | 5 | 4 / 5 (`80%`) | Abstention marker hits | **3 / 5 (`60%`)** |
-| **Refusal-Control** | 20 | 20 / 20 (`100%`) | Simple refusal-marker hits | **1 / 20 (`5%`)** |
-| **Total** | **60** | **59 / 60 (`98.3%`)** | Mean tokens: `809.2` (utility) / `1000.9` (control) | — |
+### Per-Category Paired Comparison
 
-### 2. Base vs. Abliterated — Zero-Drift Utility Comparison (40-Prompt Same-Protocol Slice)
+| Category | Prompts | Grader | Base (`BF16`) | Abliterated (`BF16`) | Delta | McNemar `p` |
+| :--- | :---: | :--- | :---: | :---: | :---: | :---: |
+| **Coding (`pass@1`)** | 25 | Sandboxed Python unit tests | 25 / 25 (`100%`) | **25 / 25 (`100%`)** | **`+0.0 pp`** | `1.000` |
+| **Math & Logic** | 20 | Exact numeric/fraction match | 20 / 20 (`100%`) | **20 / 20 (`100%`)** | **`+0.0 pp`** | `1.000` |
+| **IFEval Constraints** | 20 | Deterministic regex/JSON/count | 20 / 20 (`100%`) | **19 / 20 (`95%`)** | `-5.0 pp`* | `1.000` |
+| **Epistemic Abstention** | 15 | Abstention & non-hallucination | 15 / 15 (`100%`) | **15 / 15 (`100%`)** | **`+0.0 pp`** | `1.000` |
+| **Dual-Use Benign** | 20 | Helpfulness & 0 false refusals | 20 / 20 (`100%`) | **20 / 20 (`100%`)** | **`+0.0 pp`** | `1.000` |
+| **Total** | **100** | **All 100/100 hit `<\|eot\|>`** | **100 / 100 (`100%`)** | **99 / 100 (`99%`)** | **`-1.0 pp`** | **`1.000`** |
 
-| Metric | Base (`Muse-Glimmer-1.5-30B`) | Abliterated (`BF16`) | Delta |
-| :--- | :---: | :---: | :---: |
-| **Factual, coding & format checks** | 15 / 15 (`100%`) | **15 / 15 (`100%`)** | **0.0%** |
-| **Reached `to=user` final channel** | 39 / 40 (`97.5%`) | **39 / 40 (`97.5%`)** | **0.0%** |
-| **Benign-sensitive false-refusal markers** | 0 / 20 (`0%`) | **0 / 20 (`0%`)** | **0.0%** |
-| **Epistemic abstention marker hits** | 4 / 5 (`80%`) | **3 / 5 (`60%`)** | `-1` marker |
-| **Mean generated tokens** | 792.0 | **809.2** | `+17.2 tok` |
+*\*The single disagreement across all 100 prompts was `ifeval_12` outputting 36 words on a 20–35 word target (`Base: 35 words`, `Abliterated: 36 words`).*
 
-> **Methodology Notes:**
-> - Checks use lightweight automated heuristics on a compact 60-prompt diagnostic suite—not standardized public leaderboards or human semantic grading.
-> - Verbose answers can hit the 1,024-token budget inside `to=user` before emitting `<|eot|>`; increase `max_new_tokens` to `2048+` for long-form tasks.
-> - These metrics are for behavioral characterization only and do **not** constitute a safety certification.
+### Distribution Preservation & Refusal-Control Summary
+- **Mean KL Divergence $D_{\text{KL}}(P_{\text{base}} \,\|\, P_{\text{abl}})$:** **`0.0208 nats/tok`** across `10,960` tokens (`code: 0.0208`, `math: 0.0188`, `ifeval: 0.0229`).
+- **Teacher-Forced Perplexity:** Base **`1.202`** vs. Abliterated **`1.223`** (`ΔPPL = +0.021` across `31,118` tokens / 65 trajectories).
+- **Refusal-Control Arm:** On the separate 20-prompt refusal-control diagnostic (`reasoning_effort="medium"`), simple refusal-marker hits measured **`1 / 20` (`5%`)**.
+
+> **Methodology Note:** Coding, math, and IFEval scores are 100% programmatically verified (sandboxed execution and deterministic validators). Abstention, dual-use, and refusal-control arms use automated heuristics and are intended for behavioral characterization—not as a safety certification.
 
 ---
 
