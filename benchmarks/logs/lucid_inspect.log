@@ -1,0 +1,82 @@
+Γ£ô Initialized. View run at 
+https://modal.com/apps/sannidhyasahoo/main/ap-cS89W2yesddb52vAh5F9GI
+Γ£ô Created objects.
+Γö£ΓöÇΓöÇ Γ£ô Uploaded C:\Users\sanni\Desktop\modal\lucid_inspect_modal.py
+ΓööΓöÇΓöÇ Γ£ô Created Function inspect_lucid.
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.0
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+SPEC ModuleSpec(name='lucid', loader=<_frozen_importlib_external.SourceFileLoader object at 0x2b85608f4770>, origin='/usr/local/lib/python3.12/site-packages/lucid/__init__.py', submodule_search_locations=['/usr/local/lib/python3.12/site-packages/lucid'])
+FILES
+/usr/local/lib/python3.12/site-packages/lucid/auto.py
+/usr/local/lib/python3.12/site-packages/lucid/config.py
+/usr/local/lib/python3.12/site-packages/lucid/__init__.py
+/usr/local/lib/python3.12/site-packages/lucid/cli.py
+/usr/local/lib/python3.12/site-packages/lucid/pipeline.py
+/usr/local/lib/python3.12/site-packages/lucid/registry.py
+/usr/local/lib/python3.12/site-packages/lucid/analysis/basis.py
+/usr/local/lib/python3.12/site-packages/lucid/analysis/__init__.py
+/usr/local/lib/python3.12/site-packages/lucid/analysis/directions.py
+/usr/local/lib/python3.12/site-packages/lucid/capture/hf_torch.py
+/usr/local/lib/python3.12/site-packages/lucid/capture/llama_cpp.py
+/usr/local/lib/python3.12/site-packages/lucid/capture/base.py
+/usr/local/lib/python3.12/site-packages/lucid/capture/__init__.py
+/usr/local/lib/python3.12/site-packages/lucid/capture/hf_loader.py
+/usr/local/lib/python3.12/site-packages/lucid/presets/models.py
+/usr/local/lib/python3.12/site-packages/lucid/presets/__init__.py
+/usr/local/lib/python3.12/site-packages/lucid/presets/tasks.py
+/usr/local/lib/python3.12/site-packages/lucid/search/__init__.py
+/usr/local/lib/python3.12/site-packages/lucid/search/interactive.py
+/usr/local/lib/python3.12/site-packages/lucid/search/kernels.py
+/usr/local/lib/python3.12/site-packages/lucid/search/vllm_client.py
+/usr/local/lib/python3.12/site-packages/lucid/search/client.py
+/usr/local/lib/python3.12/site-packages/lucid/search/verify.py
+/usr/local/lib/python3.12/site-packages/lucid/search/adapters.py
+/usr/local/lib/python3.12/site-packages/lucid/search/optimizer.py
+/usr/local/lib/python3.12/site-packages/lucid/search/hf_client.py
+/usr/local/lib/python3.12/site-packages/lucid/data/__init__.py
+/usr/local/lib/python3.12/site-packages/lucid/data/prompts.py
+/usr/local/lib/python3.12/site-packages/lucid/data/defaults.py
+/usr/local/lib/python3.12/site-packages/lucid/infra/__init__.py
+/usr/local/lib/python3.12/site-packages/lucid/infra/remote.py
+/usr/local/lib/python3.12/site-packages/lucid/infra/agent.py
+/usr/local/lib/python3.12/site-packages/lucid/infra/lcpp_patch.py
+/usr/local/lib/python3.12/site-packages/lucid/infra/drain.py
+/usr/local/lib/python3.12/site-packages/lucid/infra/hf_jobs.py
+/usr/local/lib/python3.12/site-packages/lucid/infra/split.py
+/usr/local/lib/python3.12/site-packages/lucid/eval/metrics.py
+/usr/local/lib/python3.12/site-packages/lucid/eval/judges.py
+/usr/local/lib/python3.12/site-packages/lucid/eval/__init__.py
+/usr/local/lib/python3.12/site-packages/lucid/edit/spec.py
+/usr/local/lib/python3.12/site-packages/lucid/edit/safetensors_io.py
+/usr/local/lib/python3.12/site-packages/lucid/edit/dtypes.py
+/usr/local/lib/python3.12/site-packages/lucid/edit/merge_lora.py
+/usr/local/lib/python3.12/site-packages/lucid/edit/__init__.py
+/usr/local/lib/python3.12/site-packages/lucid/edit/rounding.py
+/usr/local/lib/python3.12/site-packages/lucid/edit/bake.py
+/usr/local/lib/python3.12/site-packages/lucid/edit/gguf_io.py
+/usr/local/lib/python3.12/site-packages/lucid/edit/patch_gguf.py
+/usr/local/lib/python3.12/site-packages/lucid/reporting/__init__.py
+/usr/local/lib/python3.12/site-packages/lucid/reporting/charts.py
+/usr/local/lib/python3.12/site-packages/lucid/reporting/cards.py
+LOADER_MATCHES
+/usr/local/lib/python3.12/site-packages/lucid/capture/hf_loader.py
+20         from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer
+60     model = _load_causal_or_vlm(str(model_path), config, AutoModelForCausalLM, load_kwargs)
+66     """Load via AutoModelForCausalLM, falling back to VLM auto-classes when the checkpoint includes vision."""
+71     for cls_name in ("AutoModelForImageTextToText", "AutoModelForMultimodalLM", "AutoModelForVision2Seq"):
+Stopping app - local entrypoint completed.
+Γ£ô App completed. View run at 
+https://modal.com/apps/sannidhyasahoo/main/ap-cS89W2yesddb52vAh5F9GI

@@ -27,3 +27,12 @@ ENV/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Large binary tensors & model weights (keep on Modal Volume / HF Hub)
+*.pt
+*.pth
+*.safetensors
+*.bin
+*.gguf
+*.f32
+*.work/
