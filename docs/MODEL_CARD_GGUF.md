@@ -21,6 +21,7 @@ tags:
 
 **Quantized GGUF builds of [`zrypton/Muse-Glimmer-30B-abliterated`](https://huggingface.co/zrypton/Muse-Glimmer-30B-abliterated) for local execution with Ollama, `llama.cpp`, and LM Studio.**
 
+[![Ollama](https://img.shields.io/badge/Ollama-zrypton%2Fmuse--glimmer--30b--abliterated-000000?logo=ollama)](https://ollama.com/zrypton/muse-glimmer-30b-abliterated)
 [![BF16 Model](https://img.shields.io/badge/%F0%9F%A4%97%20BF16%20Source-Muse--Glimmer--30B--abliterated-FFD21E)](https://huggingface.co/zrypton/Muse-Glimmer-30B-abliterated)
 [![Base Model](https://img.shields.io/badge/Base%20Model-Muse--Glimmer--1.5--30B-0467DF?logo=meta)](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B)
 [![License](https://img.shields.io/badge/License-Apache%202.0-2EA44F.svg)](https://www.apache.org/licenses/LICENSE-2.0)
@@ -47,6 +48,10 @@ Built strictly as part of an **open-weight mechanistic interpretability experime
 ### 1. Run with Ollama *(Recommended)*
 
 ```bash
+# Directly from Ollama registry
+ollama run zrypton/muse-glimmer-30b-abliterated
+
+# Or directly from Hugging Face GGUF
 ollama run hf.co/zrypton/Muse-Glimmer-30B-abliterated-GGUF:Q4_K_M
 ```
 
@@ -67,7 +72,7 @@ Search for **`zrypton/Muse-Glimmer-30B-abliterated-GGUF`** in LM Studio's Model 
 
 | File | Quant | Approx. Size | Recommended Hardware | Notes |
 | :--- | :---: | :---: | :--- | :--- |
-| `Muse-Glimmer-30B-abliterated-Q4_K_M.gguf` | `Q4_K_M` | ~18 GB | 24 GB GPU (RTX 3090/4090/5090) or 32 GB+ Apple Silicon | Best balance of speed, VRAM footprint, and reasoning quality |
+| `Muse-Glimmer-30B-abliterated-Q4_K_M.gguf` | `Q4_K_M` | 17 GB | 24 GB GPU (RTX 3090/4090/5090) or 32 GB+ Apple Silicon | Best balance of speed, VRAM footprint, and reasoning quality |
 
 ---
 

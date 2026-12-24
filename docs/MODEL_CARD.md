@@ -22,9 +22,10 @@ tags:
 
 **An open-weight mechanistic interpretability experiment on Meta's `Muse-Glimmer-1.5-30B` dense multimodal model.**
 
+[![Ollama](https://img.shields.io/badge/Ollama-zrypton%2Fmuse--glimmer--30b--abliterated-000000?logo=ollama)](https://ollama.com/zrypton/muse-glimmer-30b-abliterated)
+[![GGUF](https://img.shields.io/badge/%F0%9F%A4%97%20GGUF-Q4__K__M%20(17GB)-FF9D00)](https://huggingface.co/zrypton/Muse-Glimmer-30B-abliterated-GGUF)
 [![Base Model](https://img.shields.io/badge/Base%20Model-Muse--Glimmer--1.5--30B-blue?logo=meta)](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B)
 [![License](https://img.shields.io/badge/License-Apache%202.0-green.svg)](https://www.apache.org/licenses/LICENSE-2.0)
-[![Precision](https://img.shields.io/badge/Precision-BF16-orange.svg)](#architecture)
 [![GitHub Repo](https://img.shields.io/badge/Evaluation%20%26%20Analysis-GitHub-181717?logo=github)](https://github.com/sannidhyasahoo/meta-glimmer-1.5-eval)
 
 </div>
@@ -61,9 +62,13 @@ This release was created strictly as an **open-weight experimentation study** to
 
 ## Quickstart
 
-### Run Locally with Ollama (GGUF)
+### Run Locally with Ollama (17 GB Q4_K_M)
 
 ```bash
+# Directly from Ollama registry
+ollama run zrypton/muse-glimmer-30b-abliterated
+
+# Or directly from Hugging Face GGUF
 ollama run hf.co/zrypton/Muse-Glimmer-30B-abliterated-GGUF:Q4_K_M
 ```
 
