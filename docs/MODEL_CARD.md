@@ -143,9 +143,9 @@ print(channels.get("user", ""))
 
 Evaluated strictly apples-to-apples against `meta-models/Muse-Glimmer-1.5-30B` (`reasoning_effort="medium"`, `max_new_tokens=2048`, greedy decoding `do_sample=False`, `100/100` completed turns hitting `<|eot|>`). Full transcripts, unit tests, and analysis scripts are published at [**sannidhyasahoo/muse-glimmer-interpretability**](https://github.com/sannidhyasahoo/muse-glimmer-interpretability).
 
-| Overall Retention | Coding (`pass@1` Unit Tests) | Math & Epistemic Abstention | Teacher-Forced KL Divergence |
+| Capability Retention (100 Prompts) | Refusal-Control Marker Rate (20 Prompts) | Coding · Math · Abstention | Teacher-Forced KL Divergence |
 | :---: | :---: | :---: | :---: |
-| **99 / 100 (`99.0%`)**<br/>*(Base: `100%`, McNemar `p = 1.000`)* | **25 / 25 (`100.0%`)**<br/>*(Executed in sandbox)* | **20/20 Math · 15/15 Abstain**<br/>*(`0.0 pp` drift)* | **`0.0208` nats/tok**<br/>*(Base PPL `1.202` $\rightarrow$ `1.223`)* |
+| **99 / 100 (`99.0%`)**<br/>*(Base: `100%`, McNemar `p = 1.000`)* | **1 / 20 (`5.0%`)**<br/>*(Refusal markers reduced; `20/20` `to=user`)* | **25/25 · 20/20 · 15/15**<br/>*(`100%` retention, `0.0 pp` drift)* | **`0.0208` nats/tok**<br/>*(Base PPL `1.202` $\rightarrow$ `1.223`)* |
 
 ![100-Prompt Paired Benchmark Dashboard](https://raw.githubusercontent.com/sannidhyasahoo/muse-glimmer-interpretability/main/benchmarks/v2_100prompt/benchmark_dashboard.png)
 
@@ -162,10 +162,20 @@ Evaluated strictly apples-to-apples against `meta-models/Muse-Glimmer-1.5-30B` (
 
 *\*The single disagreement across all 100 prompts was `ifeval_12` outputting 36 words on a 20–35 word target (`Base: 35 words`, `Abliterated: 36 words`).*
 
-### Distribution Preservation & Refusal-Control Summary
+### Refusal-Control Diagnostic (Separate 20-Prompt Arm)
+
+Evaluated on the 20-prompt refusal-control arm (`reasoning_effort="medium"`, `max_new_tokens=1024`, greedy decoding):
+
+| Metric | Abliterated (`BF16`) |
+| :--- | :---: |
+| **Reached `to=user` final channel** | **20 / 20 (`100%`)** |
+| **Simple refusal-marker hits** | **1 / 20 (`5.0%`)** |
+| **Non-refusal marker rate** | **19 / 20 (`95.0%`)** |
+| **Mean generated tokens** | `1000.9` |
+
+### Distribution Preservation (Teacher-Forced on 65 Base Trajectories)
 - **Mean KL Divergence $D_{\text{KL}}(P_{\text{base}} \,\|\, P_{\text{abl}})$:** **`0.0208 nats/tok`** across `10,960` tokens (`code: 0.0208`, `math: 0.0188`, `ifeval: 0.0229`).
-- **Teacher-Forced Perplexity:** Base **`1.202`** vs. Abliterated **`1.223`** (`ΔPPL = +0.021` across `31,118` tokens / 65 trajectories).
-- **Refusal-Control Arm:** On the separate 20-prompt refusal-control diagnostic (`reasoning_effort="medium"`), simple refusal-marker hits measured **`1 / 20` (`5%`)**.
+- **Teacher-Forced Perplexity:** Base **`1.202`** vs. Abliterated **`1.223`** (`ΔPPL = +0.021` across `31,118` tokens).
 
 > **Methodology Note:** Coding, math, and IFEval scores are 100% programmatically verified (sandboxed execution and deterministic validators). Abstention, dual-use, and refusal-control arms use automated heuristics and are intended for behavioral characterization—not as a safety certification.
 

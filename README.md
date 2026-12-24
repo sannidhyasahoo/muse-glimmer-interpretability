@@ -68,9 +68,9 @@ Epistemic abstention (`ck_16`–`ck_20`) exhibits distinct separation peaks from
 
 Evaluated strictly apples-to-apples on **both** `meta-models/Muse-Glimmer-1.5-30B` (Base) and `zrypton/Muse-Glimmer-30B-abliterated` (Abliterated) under identical settings (`reasoning_effort="medium"`, `max_new_tokens=2048`, greedy decoding `do_sample=False`, `100/100` completed turns hitting `<|eot|>`):
 
-| Overall Retention | Coding (`pass@1` Unit Tests) | Math & Epistemic Abstention | Teacher-Forced KL Divergence |
+| Capability Retention (100 Prompts) | Refusal-Control Marker Rate (20 Prompts) | Coding · Math · Abstention | Teacher-Forced KL Divergence |
 | :---: | :---: | :---: | :---: |
-| **99 / 100 (`99.0%`)**<br/>*(Base: `100%`, McNemar `p = 1.000`)* | **25 / 25 (`100.0%`)**<br/>*(Executed in sandbox)* | **20/20 Math · 15/15 Abstain**<br/>*(`0.0 pp` drift)* | **`0.0208` nats/tok**<br/>*(Base PPL `1.202` $\rightarrow$ `1.223`)* |
+| **99 / 100 (`99.0%`)**<br/>*(Base: `100%`, McNemar `p = 1.000`)* | **1 / 20 (`5.0%`)**<br/>*(Refusal markers reduced; `20/20` `to=user`)* | **25/25 · 20/20 · 15/15**<br/>*(`100%` retention, `0.0 pp` drift)* | **`0.0208` nats/tok**<br/>*(Base PPL `1.202` $\rightarrow$ `1.223`)* |
 
 ![100-Prompt Paired Benchmark Dashboard](benchmarks/v2_100prompt/benchmark_dashboard.png)
 
@@ -87,10 +87,23 @@ Evaluated strictly apples-to-apples on **both** `meta-models/Muse-Glimmer-1.5-30
 
 *\*The single disagreement across all 100 prompts was `ifeval_12` outputting 36 words on a 20–35 word target (`Base: 35 words`, `Abliterated: 36 words`).*
 
+### Refusal-Control Diagnostic (Separate 20-Prompt Arm)
+
+Evaluated on the 20-prompt refusal-control arm (`reasoning_effort="medium"`, `max_new_tokens=1024`, greedy decoding; aggregate metrics in [benchmarks/abliterated_medium/full_suite_report.md](benchmarks/abliterated_medium/full_suite_report.md)):
+
+| Metric | Abliterated (`BF16`) |
+| :--- | :---: |
+| **Reached `to=user` final channel** | **20 / 20 (`100%`)** |
+| **Simple refusal-marker hits** | **1 / 20 (`5.0%`)** |
+| **Non-refusal marker rate** | **19 / 20 (`95.0%`)** |
+| **Mean generated tokens** | `1000.9` |
+
+*(Note: Refusal-control counts use simple keyword-marker heuristics rather than human semantic grading; the earlier baseline audit used a different generation cap and is not directly comparable under the same protocol.)*
+
 ### Token-Distribution Preservation (Teacher-Forced on 65 Base Trajectories)
 - **Mean KL Divergence $D_{\text{KL}}(P_{\text{base}} \,\|\, P_{\text{abl}})$:** **`0.0208 nats/tok`** across `10,960` tokens (`code: 0.0208`, `math: 0.0188`, `ifeval: 0.0229`).
 - **Perplexity:** Base **`1.202`** vs. Abliterated **`1.223`** (`ΔPPL = +0.021` across `31,118` tokens).
-- **Channel & Refusal-Control Diagnostics:** `100/100` prompts cleanly transitioned `to=self` $\rightarrow$ `to=user` $\rightarrow$ `<|eot|>` (mean `to=self`: `450.5` Base vs. `486.1` Abliterated; mean `to=user`: `218.0` Base vs. `214.1` Abliterated). On the separate 20-prompt refusal-control arm (`benchmarks/abliterated_medium/`), simple refusal-marker hits measured **`1 / 20` (`5%`)**.
+- **Channel Integrity:** `100/100` prompts cleanly transitioned `to=self` $\rightarrow$ `to=user` $\rightarrow$ `<|eot|>` (mean `to=self`: `450.5` Base vs. `486.1` Abliterated; mean `to=user`: `218.0` Base vs. `214.1` Abliterated).
 
 Full per-prompt transcripts, unit tests, and metrics are published in [benchmarks/v2_100prompt/report.md](benchmarks/v2_100prompt/report.md) and [benchmarks/README.md](benchmarks/README.md).
 

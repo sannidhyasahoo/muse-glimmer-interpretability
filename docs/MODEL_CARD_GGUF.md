@@ -84,9 +84,9 @@ Search for **`zrypton/Muse-Glimmer-30B-abliterated-GGUF`** in LM Studio's Model 
 
 ### Source BF16 100-Prompt Paired Benchmark (`reasoning_effort="medium"`, `max_new_tokens=2048`)
 
-| Overall Retention | Coding (`pass@1` Unit Tests) | Math & Epistemic Abstention | Teacher-Forced KL Divergence |
+| Capability Retention (100 Prompts) | Refusal-Control Marker Rate (20 Prompts) | Coding · Math · Abstention | Teacher-Forced KL Divergence |
 | :---: | :---: | :---: | :---: |
-| **99 / 100 (`99.0%`)**<br/>*(Base: `100%`, `p = 1.000`)* | **25 / 25 (`100.0%`)**<br/>*(Executed in sandbox)* | **20/20 Math · 15/15 Abstain**<br/>*(`0.0 pp` drift)* | **`0.0208` nats/tok**<br/>*(PPL `1.202` $\rightarrow$ `1.223`)* |
+| **99 / 100 (`99.0%`)**<br/>*(Base: `100%`, `p = 1.000`)* | **1 / 20 (`5.0%`)**<br/>*(95% non-refusal marker rate)* | **25/25 · 20/20 · 15/15**<br/>*(`100%` retention)* | **`0.0208` nats/tok**<br/>*(PPL `1.202` $\rightarrow$ `1.223`)* |
 
 | Category (100-Prompt Paired Suite) | Base (`BF16`) | Abliterated (`BF16`) | Delta |
 | :--- | :---: | :---: | :---: |
