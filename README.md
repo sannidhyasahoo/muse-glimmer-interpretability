@@ -2,20 +2,26 @@
 
 # Muse Glimmer 1.5 (30B) — Interpretability & Evaluation
 
-<sub>Mechanistic representation geometry, channel-scoped reasoning (<code>to=self</code> → <code>to=user</code>), and paired 100-prompt benchmarks on Meta's <code>Muse-Glimmer-1.5-30B</code>.</sub>
-
-<br/><br/>
-
-[![HF GGUF Downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fhuggingface.co%2Fapi%2Fmodels%2Fzrypton%2FMuse-Glimmer-30B-abliterated-GGUF%3Fexpand%3DdownloadsAllTime&query=%24.downloadsAllTime&label=GGUF%20Downloads&color=F59E0B&labelColor=1F2937&logo=huggingface&logoColor=FFD21E&style=flat-square)](https://huggingface.co/zrypton/Muse-Glimmer-30B-abliterated-GGUF)
-[![HF BF16 Downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fhuggingface.co%2Fapi%2Fmodels%2Fzrypton%2FMuse-Glimmer-30B-abliterated%3Fexpand%3DdownloadsAllTime&query=%24.downloadsAllTime&label=BF16%20Downloads&color=3B82F6&labelColor=1F2937&logo=huggingface&logoColor=FFD21E&style=flat-square)](https://huggingface.co/zrypton/Muse-Glimmer-30B-abliterated)
-[![Ollama Downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsannidhyasahoo%2Fmuse-glimmer-interpretability%2Fmain%2Fdocs%2Follama_badge.json&label=Ollama%20Downloads&color=10B981&labelColor=1F2937&logo=ollama&logoColor=white&style=flat-square)](https://ollama.com/zrypton/muse-glimmer-30b-abliterated)
-[![License](https://img.shields.io/badge/License-Apache%202.0-6B7280?labelColor=1F2937&style=flat-square)](https://www.apache.org/licenses/LICENSE-2.0)
+Mechanistic representation geometry, channel-scoped reasoning analysis, and paired 100-prompt benchmarks on Meta's **Muse-Glimmer-1.5-30B**.
 
 <br/>
 
-**[🤗 BF16 Weights](https://huggingface.co/zrypton/Muse-Glimmer-30B-abliterated)** · **[📦 GGUF (Q4_K_M · 17 GB)](https://huggingface.co/zrypton/Muse-Glimmer-30B-abliterated-GGUF)** · **[🦙 Ollama](https://ollama.com/zrypton/muse-glimmer-30b-abliterated)** · **[🧬 Base Model](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B)** · **[📊 Benchmark Report](benchmarks/v2_100prompt/report.md)**
+<a href="https://huggingface.co/zrypton/Muse-Glimmer-30B-abliterated-GGUF">
+  <img src="docs/downloads_card.svg" alt="Total Downloads across Hugging Face and Ollama" width="760"/>
+</a>
 
 </div>
+
+---
+
+## Model Releases
+
+| Platform | Format & Size | Repository | Quick Command |
+| :--- | :--- | :--- | :--- |
+| **Ollama** | `Q4_K_M` · 17 GB · 1M ctx | [`zrypton/muse-glimmer-30b-abliterated`](https://ollama.com/zrypton/muse-glimmer-30b-abliterated) | `ollama run zrypton/muse-glimmer-30b-abliterated` |
+| **Hugging Face (GGUF)** | `Q4_K_M` · 17 GB | [`zrypton/Muse-Glimmer-30B-abliterated-GGUF`](https://huggingface.co/zrypton/Muse-Glimmer-30B-abliterated-GGUF) | `ollama run hf.co/zrypton/Muse-Glimmer-30B-abliterated-GGUF:Q4_K_M` |
+| **Hugging Face (BF16)** | Full precision · 59.6 GB | [`zrypton/Muse-Glimmer-30B-abliterated`](https://huggingface.co/zrypton/Muse-Glimmer-30B-abliterated) | `AutoModelForImageTextToText` ([Model Card](docs/MODEL_CARD.md)) |
+| **Base Model (Meta)** | `BF16` · 29.6B Dense VLM | [`meta-models/Muse-Glimmer-1.5-30B`](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B) | Apache 2.0 Upstream |
 
 ---
 
@@ -27,22 +33,6 @@ We built this workspace to answer three concrete research questions:
 1. **Where do refusal and epistemic abstention live across the 52 layers?** Do they entangle, or are they geometrically separable?
 2. **How do `reasoning_effort` budgets interact with dual-use benign prompts?** Why do certain benign-sensitive queries over-deliberate inside `to=self`?
 3. **How much factual, coding, and instruction-following utility survives weight-space directional orthogonalization?**
-
-### Published Checkpoints
-
-- **Ollama (17 GB Q4_K_M):** [**`zrypton/muse-glimmer-30b-abliterated`**](https://ollama.com/zrypton/muse-glimmer-30b-abliterated)
-- **Hugging Face (BF16):** [**`zrypton/Muse-Glimmer-30B-abliterated`**](https://huggingface.co/zrypton/Muse-Glimmer-30B-abliterated) *(synced from [docs/MODEL_CARD.md](docs/MODEL_CARD.md))*
-- **Hugging Face (GGUF):** [**`zrypton/Muse-Glimmer-30B-abliterated-GGUF`**](https://huggingface.co/zrypton/Muse-Glimmer-30B-abliterated-GGUF) *(synced from [docs/MODEL_CARD_GGUF.md](docs/MODEL_CARD_GGUF.md))*
-
-### Run Locally via Ollama
-
-```bash
-# Directly from Ollama registry
-ollama run zrypton/muse-glimmer-30b-abliterated
-
-# Or directly from Hugging Face GGUF
-ollama run hf.co/zrypton/Muse-Glimmer-30B-abliterated-GGUF:Q4_K_M
-```
 
 > [!CAUTION]
 > **Ethical & Responsible Use Notice**

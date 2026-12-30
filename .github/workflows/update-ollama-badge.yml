@@ -1,4 +1,4 @@
-name: Update Ollama Download Badge
+name: Update Download Stats Card & Badge
 
 on:
   schedule:
@@ -9,43 +9,22 @@ permissions:
   contents: write
 
 jobs:
-  update-badge:
+  update-stats:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: Fetch Ollama download count
-        run: |
-          python3 - << 'EOF'
-          import json, re, urllib.request
-          from pathlib import Path
-
-          url = "https://ollama.com/zrypton/muse-glimmer-30b-abliterated"
-          req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-          html = urllib.request.urlopen(req, timeout=20).read().decode("utf-8", errors="ignore")
-          m = re.search(r"<span[^>]*>\s*([\d.,]+[KMBkmb]?)\s*</span>\s*<span[^>]*>&nbsp;Downloads</span>", html)
-          if not m:
-              raise SystemExit("Could not parse Ollama download count")
-          count = m.group(1).strip()
-          badge = {
-              "schemaVersion": 1,
-              "label": "Ollama Downloads",
-              "message": count,
-              "color": "111111",
-          }
-          out = Path("docs/ollama_badge.json")
-          out.write_text(json.dumps(badge, indent=2) + "\n", encoding="utf-8")
-          print("Updated Ollama badge ->", count)
-          EOF
+      - name: Fetch HF & Ollama stats and regenerate SVG card
+        run: python3 scripts/update_stats_card.py
 
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if ! git diff --quiet docs/ollama_badge.json; then
-            git add docs/ollama_badge.json
-            git commit -m "chore: update Ollama download badge"
+          if ! git diff --quiet docs/ollama_badge.json docs/downloads_card.svg; then
+            git add docs/ollama_badge.json docs/downloads_card.svg
+            git commit -m "chore: refresh live HF & Ollama download stats"
             git push
           else
-            echo "No change in download count."
+            echo "No change in download stats."
           fi
