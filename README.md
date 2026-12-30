@@ -10,6 +10,11 @@
 [![Base Model](https://img.shields.io/badge/Base%20Model-Muse--Glimmer--1.5--30B-0467DF?style=for-the-badge&logo=meta)](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B)
 [![License](https://img.shields.io/badge/License-Apache%202.0-2EA44F?style=for-the-badge)](https://www.apache.org/licenses/LICENSE-2.0)
 
+[![HF GGUF Downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fhuggingface.co%2Fapi%2Fmodels%2Fzrypton%2FMuse-Glimmer-30B-abliterated-GGUF%3Fexpand%3DdownloadsAllTime&query=%24.downloadsAllTime&label=HF%20GGUF%20Downloads&color=FF9D00&logo=huggingface&logoColor=white&style=for-the-badge)](https://huggingface.co/zrypton/Muse-Glimmer-30B-abliterated-GGUF)
+[![HF BF16 Downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fhuggingface.co%2Fapi%2Fmodels%2Fzrypton%2FMuse-Glimmer-30B-abliterated%3Fexpand%3DdownloadsAllTime&query=%24.downloadsAllTime&label=HF%20BF16%20Downloads&color=FFD21E&logo=huggingface&logoColor=black&style=for-the-badge)](https://huggingface.co/zrypton/Muse-Glimmer-30B-abliterated)
+[![Ollama Downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsannidhyasahoo%2Fmuse-glimmer-interpretability%2Fmain%2Fdocs%2Follama_badge.json&style=for-the-badge&logo=ollama&logoColor=white)](https://ollama.com/zrypton/muse-glimmer-30b-abliterated)
+[![HF GGUF Likes](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fhuggingface.co%2Fapi%2Fmodels%2Fzrypton%2FMuse-Glimmer-30B-abliterated-GGUF&query=%24.likes&label=HF%20Likes&color=E91E63&logo=huggingface&logoColor=white&style=for-the-badge)](https://huggingface.co/zrypton/Muse-Glimmer-30B-abliterated-GGUF)
+
 </div>
 
 ---

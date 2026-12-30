@@ -23,6 +23,7 @@ tags:
 **An open-weight mechanistic interpretability experiment on Meta's `Muse-Glimmer-1.5-30B` dense multimodal model.**
 
 [![Ollama](https://img.shields.io/badge/Ollama-zrypton%2Fmuse--glimmer--30b--abliterated-000000?logo=ollama)](https://ollama.com/zrypton/muse-glimmer-30b-abliterated)
+[![Ollama Downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsannidhyasahoo%2Fmuse-glimmer-interpretability%2Fmain%2Fdocs%2Follama_badge.json&logo=ollama&logoColor=white)](https://ollama.com/zrypton/muse-glimmer-30b-abliterated)
 [![GGUF](https://img.shields.io/badge/%F0%9F%A4%97%20GGUF-Q4__K__M%20(17GB)-FF9D00)](https://huggingface.co/zrypton/Muse-Glimmer-30B-abliterated-GGUF)
 [![Base Model](https://img.shields.io/badge/Base%20Model-Muse--Glimmer--1.5--30B-blue?logo=meta)](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B)
 [![License](https://img.shields.io/badge/License-Apache%202.0-green.svg)](https://www.apache.org/licenses/LICENSE-2.0)

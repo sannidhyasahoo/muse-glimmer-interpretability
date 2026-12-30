@@ -22,6 +22,7 @@ tags:
 **Quantized GGUF builds of [`zrypton/Muse-Glimmer-30B-abliterated`](https://huggingface.co/zrypton/Muse-Glimmer-30B-abliterated) for local execution with Ollama, `llama.cpp`, and LM Studio.**
 
 [![Ollama](https://img.shields.io/badge/Ollama-zrypton%2Fmuse--glimmer--30b--abliterated-000000?logo=ollama)](https://ollama.com/zrypton/muse-glimmer-30b-abliterated)
+[![Ollama Downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsannidhyasahoo%2Fmuse-glimmer-interpretability%2Fmain%2Fdocs%2Follama_badge.json&logo=ollama&logoColor=white)](https://ollama.com/zrypton/muse-glimmer-30b-abliterated)
 [![BF16 Model](https://img.shields.io/badge/%F0%9F%A4%97%20BF16%20Source-Muse--Glimmer--30B--abliterated-FFD21E)](https://huggingface.co/zrypton/Muse-Glimmer-30B-abliterated)
 [![Base Model](https://img.shields.io/badge/Base%20Model-Muse--Glimmer--1.5--30B-0467DF?logo=meta)](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B)
 [![License](https://img.shields.io/badge/License-Apache%202.0-2EA44F.svg)](https://www.apache.org/licenses/LICENSE-2.0)
