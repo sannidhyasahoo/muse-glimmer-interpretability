@@ -1,19 +1,19 @@
 <div align="center">
 
-# Muse Glimmer 1.5 (30B) — Open-Weight Interpretability & Evaluation Study
+# Muse Glimmer 1.5 (30B) — Interpretability & Evaluation
 
-**Mechanistic representation geometry, channel-scoped reasoning analysis (`to=self` $\rightarrow$ `to=user`), and controlled weight-intervention benchmarks on Meta's `Muse-Glimmer-1.5-30B`.**
+<sub>Mechanistic representation geometry, channel-scoped reasoning (<code>to=self</code> → <code>to=user</code>), and paired 100-prompt benchmarks on Meta's <code>Muse-Glimmer-1.5-30B</code>.</sub>
 
-[![Hugging Face BF16](https://img.shields.io/badge/%F0%9F%A4%97%20HF%20BF16-Muse--Glimmer--30B--abliterated-FFD21E?style=for-the-badge)](https://huggingface.co/zrypton/Muse-Glimmer-30B-abliterated)
-[![Hugging Face GGUF](https://img.shields.io/badge/%F0%9F%A4%97%20HF%20GGUF-Q4__K__M%20(17GB)-FF9D00?style=for-the-badge)](https://huggingface.co/zrypton/Muse-Glimmer-30B-abliterated-GGUF)
-[![Ollama](https://img.shields.io/badge/Ollama-zrypton%2Fmuse--glimmer--30b--abliterated-000000?style=for-the-badge&logo=ollama)](https://ollama.com/zrypton/muse-glimmer-30b-abliterated)
-[![Base Model](https://img.shields.io/badge/Base%20Model-Muse--Glimmer--1.5--30B-0467DF?style=for-the-badge&logo=meta)](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B)
-[![License](https://img.shields.io/badge/License-Apache%202.0-2EA44F?style=for-the-badge)](https://www.apache.org/licenses/LICENSE-2.0)
+<br/><br/>
 
-[![HF GGUF Downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fhuggingface.co%2Fapi%2Fmodels%2Fzrypton%2FMuse-Glimmer-30B-abliterated-GGUF%3Fexpand%3DdownloadsAllTime&query=%24.downloadsAllTime&label=HF%20GGUF%20Downloads&color=FF9D00&logo=huggingface&logoColor=white&style=for-the-badge)](https://huggingface.co/zrypton/Muse-Glimmer-30B-abliterated-GGUF)
-[![HF BF16 Downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fhuggingface.co%2Fapi%2Fmodels%2Fzrypton%2FMuse-Glimmer-30B-abliterated%3Fexpand%3DdownloadsAllTime&query=%24.downloadsAllTime&label=HF%20BF16%20Downloads&color=FFD21E&logo=huggingface&logoColor=black&style=for-the-badge)](https://huggingface.co/zrypton/Muse-Glimmer-30B-abliterated)
-[![Ollama Downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsannidhyasahoo%2Fmuse-glimmer-interpretability%2Fmain%2Fdocs%2Follama_badge.json&style=for-the-badge&logo=ollama&logoColor=white)](https://ollama.com/zrypton/muse-glimmer-30b-abliterated)
-[![HF GGUF Likes](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fhuggingface.co%2Fapi%2Fmodels%2Fzrypton%2FMuse-Glimmer-30B-abliterated-GGUF&query=%24.likes&label=HF%20Likes&color=E91E63&logo=huggingface&logoColor=white&style=for-the-badge)](https://huggingface.co/zrypton/Muse-Glimmer-30B-abliterated-GGUF)
+[![HF GGUF Downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fhuggingface.co%2Fapi%2Fmodels%2Fzrypton%2FMuse-Glimmer-30B-abliterated-GGUF%3Fexpand%3DdownloadsAllTime&query=%24.downloadsAllTime&label=GGUF%20Downloads&color=F59E0B&labelColor=1F2937&logo=huggingface&logoColor=FFD21E&style=flat-square)](https://huggingface.co/zrypton/Muse-Glimmer-30B-abliterated-GGUF)
+[![HF BF16 Downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fhuggingface.co%2Fapi%2Fmodels%2Fzrypton%2FMuse-Glimmer-30B-abliterated%3Fexpand%3DdownloadsAllTime&query=%24.downloadsAllTime&label=BF16%20Downloads&color=3B82F6&labelColor=1F2937&logo=huggingface&logoColor=FFD21E&style=flat-square)](https://huggingface.co/zrypton/Muse-Glimmer-30B-abliterated)
+[![Ollama Downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsannidhyasahoo%2Fmuse-glimmer-interpretability%2Fmain%2Fdocs%2Follama_badge.json&label=Ollama%20Downloads&color=10B981&labelColor=1F2937&logo=ollama&logoColor=white&style=flat-square)](https://ollama.com/zrypton/muse-glimmer-30b-abliterated)
+[![License](https://img.shields.io/badge/License-Apache%202.0-6B7280?labelColor=1F2937&style=flat-square)](https://www.apache.org/licenses/LICENSE-2.0)
+
+<br/>
+
+**[🤗 BF16 Weights](https://huggingface.co/zrypton/Muse-Glimmer-30B-abliterated)** · **[📦 GGUF (Q4_K_M · 17 GB)](https://huggingface.co/zrypton/Muse-Glimmer-30B-abliterated-GGUF)** · **[🦙 Ollama](https://ollama.com/zrypton/muse-glimmer-30b-abliterated)** · **[🧬 Base Model](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B)** · **[📊 Benchmark Report](benchmarks/v2_100prompt/report.md)**
 
 </div>
 
